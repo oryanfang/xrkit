@@ -38,28 +38,38 @@
 	<string>App Library</string>
 	<key>Mac 风格 Dock</key>
 	<string>Mac-Style Dock</string>
+	<key>xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。</key>
+	<string>xrkit is free. If you like it, you can buy the author a coffee.</string>
 	<key>xrkit 的所有开关和滑块都会恢复默认，多任务里锁定的 App 也会清空。确定吗？</key>
 	<string>All xrkit switches and sliders will go back to their defaults and locked apps will be cleared. Continue?</string>
 	<key>「上滑打开」</key>
 	<string>"Swipe up to open"</string>
 	<key>「底部搜索按钮」和系统设置里的同一个开关同步。</key>
 	<string>"Search Button" is the same switch as the one in system Settings.</string>
-	<key>「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。</key>
-	<string>"Force Quit" and "Relaunch" only appear while the app is running. Force Quit also removes its card from the App Switcher.</string>
 	<key>「暂停后收起」：暂停后播放器马上从锁屏消失（系统会再留一段时间）。
 「完全隐藏」：播放时也不在锁屏显示。</key>
 	<string>Hide When Paused: the player leaves the Lock Screen as soon as you pause (the system keeps it a while).
 Always Hide: never shown on the Lock Screen, even while playing.</string>
+	<key>「清除角标」只在图标有角标时出现。「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。</key>
+	<string>"Clear Badge" only appears when the icon has a badge. "Force Quit" and "Relaunch" only appear while the app is running. Force Quit also removes its card from the App Switcher.</string>
+	<key>「系统」：注销后回到第 1 页。
+「上次停留的页」：一直记住你最后停在哪一页，注销后解锁也回到那里。
+「第 N 页」：每次解锁都进入这一页（页数不够时进最后一页）。</key>
+	<string>System: back to page 1 after a respring.
+Last Page: remembers the page you were on, even across resprings.
+Page N: opens this page every time you unlock (or the last page if there are fewer).</string>
 	<key>「网格」：卡片排成网格，上滑和打开、关闭的手感还是 iPhone 那套。
 「iPad」：直接用 iPad 的多任务界面和手势。带卡死保护：万一卡住超过 5 秒，会自动改回「系统」并重启桌面。</key>
 	<string>Grid: cards in a grid, with iPhone gestures and animations.
 iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for more than 5 seconds it switches back to System and restarts SpringBoard.</string>
 	<key>上下位置</key>
 	<string>Position</string>
+	<key>上次</key>
+	<string>Last</string>
+	<key>上次停留的页</key>
+	<string>Last Page</string>
 	<key>下载时显示百分比</key>
 	<string>Download Percentage</string>
-	<key>不显示左下角预览</key>
-	<string>No Thumbnail Preview</string>
 	<key>中</key>
 	<string>Medium</string>
 	<key>中文</key>
@@ -98,8 +108,6 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Enable More Controls</string>
 	<key>图标</key>
 	<string>Icons</string>
-	<key>图标名称</key>
-	<string>Icon Labels</string>
 	<key>图标数量</key>
 	<string>Icon Count</string>
 	<key>圆角</key>
@@ -140,18 +148,24 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Force Quit</string>
 	<key>往下拉清除全部</key>
 	<string>Pull Down to Clear All</string>
-	<key>截图</key>
-	<string>Screenshots</string>
-	<key>截图后直接存进相册，不弹出左下角的缩略图。控制中心里的截屏模块也一样。</key>
-	<string>Screenshots go straight to Photos without the thumbnail in the corner. Also applies to the Screenshot module in Control Center.</string>
+	<key>截图不显示左下角预览</key>
+	<string>No Screenshot Thumbnail</string>
+	<key>截图后直接存进相册，不弹出左下角的缩略图（控制中心的截屏模块也一样）。隐藏粘贴提示：不显示顶部「已从 xx 粘贴」，从其他设备粘贴时也不弹「正在粘贴」转圈框，粘贴照常（大的内容要等传完才出现，中途没法取消）。</key>
+	<string>Screenshots go straight to Photos without the thumbnail in the corner (the Screenshot control too). Hide Paste Alerts: no "Pasted from…" banner, and no "Pasting from…" spinner when pasting from another device. Pasting still works (large items appear once they finish transferring, and can't be cancelled midway).</string>
+	<key>截屏后打开微信 › 扫一扫 › 相册，选这张截图。</key>
+	<string>Take a screenshot, then in WeChat tap Scan › Album and choose it. WeChat accepts Visa and Mastercard.</string>
 	<key>手势</key>
 	<string>Gestures</string>
 	<key>手电筒按钮</key>
 	<string>Flashlight Button</string>
 	<key>打开并注销后，xrkit 自带的控件（注销、锁屏、截屏、VPN、网速、电池等）和其他插件的控件会出现在「设置 › 控制中心」的「更多控制」里，点绿色 ＋ 加进控制中心（不会自动加）；网络、音乐这些原本固定的控件也能在那里移动或删掉。现在的控件排列会保留。那里看不到新控件时，从多任务里划掉「设置」再打开。装了 CCSupport 时这个开关不起作用。</key>
 	<string>After turning this on and respringing, xrkit's own controls (respring, lock, screenshot, VPN, network speed, battery…) and other tweaks' controls appear under More Controls in Settings › Control Center; tap the green + to add them (they aren't added automatically). Fixed controls like Connectivity and Music can be moved or removed there too. Your current layout is kept. If the new controls don't show up there, close Settings in the App Switcher and open it again. Has no effect while CCSupport is installed.</string>
+	<key>打开微信</key>
+	<string>Open WeChat</string>
 	<key>把 xrkit 的所有开关和滑块恢复成默认值，多任务里锁定的 App 也会清空。完成后需要注销。</key>
 	<string>Restores every xrkit switch and slider to its default and clears locked apps in the App Switcher. Respring afterwards.</string>
+	<key>捐赠</key>
+	<string>Donate</string>
 	<key>排列样式</key>
 	<string>Layout</string>
 	<key>控制中心</key>
@@ -192,6 +206,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Light</string>
 	<key>深色</key>
 	<string>Dark</string>
+	<key>清除角标</key>
+	<string>Clear Badge</string>
 	<key>点按时震动</key>
 	<string>Haptic on Tap</string>
 	<key>版本</key>
@@ -212,6 +228,16 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Apps in the App Switcher but not in the Dock appear to the right of a divider, most recent first; tap to open. The Dock icons shrink to make room.</string>
 	<key>竖线右边的 App</key>
 	<string>Recent Apps</string>
+	<key>第 1 页</key>
+	<string>Page 1</string>
+	<key>第 2 页</key>
+	<string>Page 2</string>
+	<key>第 3 页</key>
+	<string>Page 3</string>
+	<key>第 4 页</key>
+	<string>Page 4</string>
+	<key>第 5 页</key>
+	<string>Page 5</string>
 	<key>系统</key>
 	<string>System</string>
 	<key>系统（堆叠）</key>
@@ -226,8 +252,12 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Background</string>
 	<key>行列数只能比系统多，图标放不下时会自动缩小一点；改回系统后，多出来的图标会被挪到后面的页。隐藏「完成」后，点按空白处或从底部上滑退出编辑。</key>
 	<string>Columns and rows can only be increased. Icons shrink a little when they don't fit; switching back to the system size moves the extra icons to later pages. With "Done" hidden, tap an empty area or swipe up from the bottom to stop editing.</string>
+	<key>角标</key>
+	<string>Badges</string>
 	<key>角标使用图标主色调</key>
 	<string>Badges Use Icon Color</string>
+	<key>解锁后进入</key>
+	<string>After Unlock</string>
 	<key>识别成功后直接进主屏幕，不用再上滑。屏幕没亮、在小组件页、待机显示时不会自动进入。打开「有通知时停在锁屏」后，锁屏上有通知或音乐时会先停下来。</key>
 	<string>Go straight to the Home Screen after Face ID, no swipe needed. Not when the screen is off, on the widgets page or in StandBy. With "Stay When Notified" on, it stops on the Lock Screen when there are notifications or music.</string>
 	<key>语言</key>
@@ -260,8 +290,6 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Clear</string>
 	<key>透明度</key>
 	<string>Opacity</string>
-	<key>通知角标</key>
-	<string>Notification Badges</string>
 	<key>重</key>
 	<string>Strong</string>
 	<key>重新打开</key>
@@ -284,6 +312,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Hide</string>
 	<key>隐藏名称和图标</key>
 	<string>Hide Titles and Icons</string>
+	<key>隐藏图标名称</key>
+	<string>Hide Icon Labels</string>
 	<key>隐藏整个 Dock</key>
 	<string>Hide Dock</string>
 	<key>隐藏文件夹背景</key>
@@ -292,6 +322,10 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Hide Status Bar</string>
 	<key>隐藏相机按钮后仍能左滑打开相机，要一起禁掉就打开下面的「禁止左滑打开相机」。</key>
 	<string>With the camera button hidden you can still swipe left for the camera; turn on "Disable Camera Swipe" below to block that too.</string>
+	<key>隐藏粘贴提示</key>
+	<string>Hide Paste Alerts</string>
+	<key>隐藏通知角标</key>
+	<string>Hide Notification Badges</string>
 	<key>需注销</key>
 	<string>Respring</string>
 	<key>静止时半透明</key>

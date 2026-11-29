@@ -11,6 +11,52 @@ static NSString *const kXRKRepo = @"oryanfang/xrkit";
 // 软件源（GitHub Pages）
 static NSString *const kXRKSourceURL = @"https://oryanfang.github.io/repo/";
 
+// 关于页「捐赠」：微信赞赏码页，图在 bundle 里（wechat-reward.jpg）。「设置」App 没有写相册的权限，存图会闪退，所以只让截屏后从相册扫
+@interface XRKDonateController : UIViewController
+@end
+
+@implementation XRKDonateController
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.title = XRKL(@"捐赠");
+    self.view.backgroundColor = UIColor.systemGroupedBackgroundColor;
+    NSString *path = [XRKPrefsBundle() pathForResource:@"wechat-reward" ofType:@"jpg"];
+    UIImageView *code = [[UIImageView alloc] initWithImage:[UIImage imageWithContentsOfFile:path]];
+    code.contentMode = UIViewContentModeScaleAspectFit;
+    code.layer.cornerRadius = 16;
+    code.clipsToBounds = YES;
+    UILabel *note = [UILabel new];
+    note.text = XRKL(@"截屏后打开微信 › 扫一扫 › 相册，选这张截图。");
+    note.font = [UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];
+    note.textColor = UIColor.secondaryLabelColor;
+    note.textAlignment = NSTextAlignmentCenter;
+    note.numberOfLines = 0;
+    UIButton *open = [UIButton buttonWithType:UIButtonTypeSystem];
+    [open setTitle:XRKL(@"打开微信") forState:UIControlStateNormal];
+    open.titleLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    [open addTarget:self action:@selector(xrk_openWeChat) forControlEvents:UIControlEventTouchUpInside];
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[code, note, open]];
+    stack.axis = UILayoutConstraintAxisVertical;
+    stack.alignment = UIStackViewAlignmentCenter;
+    stack.spacing = 16;
+    stack.translatesAutoresizingMaskIntoConstraints = NO;
+    [self.view addSubview:stack];
+    UILayoutGuide *g = self.view.safeAreaLayoutGuide;
+    [NSLayoutConstraint activateConstraints:@[
+        [stack.centerXAnchor constraintEqualToAnchor:g.centerXAnchor],
+        [stack.centerYAnchor constraintEqualToAnchor:g.centerYAnchor constant:-20],
+        [stack.leadingAnchor constraintGreaterThanOrEqualToAnchor:g.leadingAnchor constant:32],
+        [code.widthAnchor constraintEqualToConstant:260],
+        [code.heightAnchor constraintEqualToAnchor:code.widthAnchor multiplier:801.0 / 650],
+        [note.widthAnchor constraintLessThanOrEqualToConstant:300],
+    ]];
+}
+
+- (void)xrk_openWeChat {
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:@"weixin://"] options:@{} completionHandler:nil];
+}
+@end
+
 // 私有 API：通过 FrontBoardServices 让 SpringBoard 重启（注销）
 @interface SBSRelaunchAction : NSObject
 + (instancetype)actionWithReason:(NSString *)reason options:(NSUInteger)options targetURL:(NSURL *)url;
@@ -161,7 +207,7 @@ static BOOL XRKVersionNewer(NSString *a, NSString *b) {
 @implementation XRKSubListController {
     NSArray *_xrkAllSpecifiers;   // plist 里的全部项（含暂时隐藏的）
     NSString *_xrkNewVersion;     // 关于页：GitHub 上更新的版本号（没有更新时为 nil）
-    NSURL *_xrkUpdateURL;         // 关于页：新版本的 Release 页面
+    NSURL *_xrkUpdateURL;         // 关于页：新版本的 Release 页面（点版本行先开 Sileo 插件页，打不开才用它）
 }
 
 - (void)viewDidLoad {
@@ -225,6 +271,10 @@ static BOOL XRKVersionNewer(NSString *a, NSString *b) {
     sheet.popoverPresentationController.sourceView = self.view;
     sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(self.view.bounds), CGRectGetMidY(self.view.bounds), 1, 1);
     [self presentViewController:sheet animated:YES completion:nil];
+}
+
+- (void)xrkDonate {
+    [self.navigationController pushViewController:[XRKDonateController new] animated:YES];
 }
 
 - (void)xrkOpenIssues {
@@ -339,7 +389,14 @@ static BOOL XRKVersionNewer(NSString *a, NSString *b) {
     PSSpecifier *spec = [self specifierAtIndexPath:indexPath];
     if ([[spec propertyForKey:@"xrkVersion"] boolValue]) {
         [tableView deselectRowAtIndexPath:indexPath animated:YES];
-        if (_xrkUpdateURL) [UIApplication.sharedApplication openURL:_xrkUpdateURL options:@{} completionHandler:nil];
+        if (!_xrkUpdateURL) return;
+        // 先打开 Sileo 里 xrkit 的插件页（在那里直接更新）；没装 Sileo（打不开）时退回 GitHub 的 Release 页面。
+        // 「设置」没声明 sileo scheme，canOpenURL 总是 NO，所以靠 openURL 的结果判断
+        NSURL *release = _xrkUpdateURL;
+        NSURL *sileo = [NSURL URLWithString:@"sileo://package/com.xyrith.xrkit"];
+        [UIApplication.sharedApplication openURL:sileo options:@{} completionHandler:^(BOOL success) {
+            if (!success) [UIApplication.sharedApplication openURL:release options:@{} completionHandler:nil];
+        }];
         return;
     }
     [super tableView:tableView didSelectRowAtIndexPath:indexPath];

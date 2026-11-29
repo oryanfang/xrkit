@@ -26,6 +26,10 @@
 @end
 
 @interface NSObject (XRKIconMenu)
+- (id)badgeValue;
+- (void)setBadgeValue:(id)value;
+- (instancetype)initWithBundleIdentifier:(NSString *)bid;
+- (void)setBadgeNumber:(NSInteger)number withCompletionHandler:(void (^)(NSError *))handler;
 + (instancetype)sharedInstance;
 + (instancetype)sharedService;
 - (NSString *)applicationBundleID;
@@ -45,6 +49,7 @@
 static NSString *const kTypeCopy = @"com.xyrith.xrkit.copy-bundle-id";
 static NSString *const kTypeQuit = @"com.xyrith.xrkit.force-quit";
 static NSString *const kTypeRelaunch = @"com.xyrith.xrkit.relaunch";
+static NSString *const kTypeClearBadge = @"com.xyrith.xrkit.clear-badge";
 
 #pragma mark - 动作
 
@@ -104,6 +109,30 @@ static BOOL XRKZh(void) {
     return [NSLocale.preferredLanguages.firstObject hasPrefix:@"zh"];
 }
 
+#pragma mark - 清除角标
+// 两步：SBApplication -setBadgeValue:nil 让图标上的角标马上消失；再让通知中心把这个 App 的角标数改成 0
+// （UNUserNotificationCenter -initWithBundleIdentifier: + -setBadgeNumber:withCompletionHandler:，改的是源头，
+// 不然 App 下次更新角标时旧数字可能又回来）。
+
+static BOOL XRKHasBadge(id icon) {
+    id v = [icon respondsToSelector:@selector(badgeValue)] ? [icon badgeValue] : nil;
+    if ([v isKindOfClass:[NSNumber class]]) return [v integerValue] != 0;
+    if ([v isKindOfClass:[NSString class]]) return [v length] > 0;
+    return v != nil;
+}
+
+static void XRKClearBadge(NSString *bid) {
+    id app = [[objc_getClass("SBApplicationController") sharedInstance] applicationWithBundleIdentifier:bid];
+    if ([app respondsToSelector:@selector(setBadgeValue:)]) [app setBadgeValue:nil];
+    Class center = objc_getClass("UNUserNotificationCenter");
+    id unc = [center instancesRespondToSelector:@selector(initWithBundleIdentifier:)] ? [[center alloc] initWithBundleIdentifier:bid] : nil;
+    if ([unc respondsToSelector:@selector(setBadgeNumber:withCompletionHandler:)]) {
+        [unc setBadgeNumber:0 withCompletionHandler:^(NSError *error) {
+            XRKDebugLog(@"[IconMenu] clear badge %@ source error=%@", bid, error);
+        }];
+    }
+}
+
 #pragma mark - 长按菜单
 
 %group XRKIconMenu
@@ -112,13 +141,15 @@ static BOOL XRKZh(void) {
 - (NSArray *)applicationShortcutItems {
     NSArray *items = %orig;
     BOOL copy = XRKOn(kXRKIconMenuCopyID), quit = XRKOn(kXRKIconMenuQuit), relaunch = XRKOn(kXRKIconMenuRelaunch);
-    if (!copy && !quit && !relaunch) return items;
+    BOOL clear = XRKOn(kXRKIconMenuClearBadge);
+    if (!copy && !quit && !relaunch && !clear) return items;
     id icon = [self icon];
     NSString *bid = [icon respondsToSelector:@selector(applicationBundleID)] ? [icon applicationBundleID] : nil;
     if (!bid.length || [self isEditing]) return items;
     BOOL zh = XRKZh();
     NSMutableArray *out = [items ?: @[] mutableCopy];
     BOOL running = XRKAppPid(bid) > 0;
+    if (clear && XRKHasBadge(icon)) [out addObject:XRKMenuItem(kTypeClearBadge, zh ? @"清除角标" : @"Clear Badge", @"app.badge.checkmark", bid)];
     if (relaunch && running) [out addObject:XRKMenuItem(kTypeRelaunch, zh ? @"重新打开" : @"Relaunch", @"arrow.clockwise", bid)];
     if (quit && running) [out addObject:XRKMenuItem(kTypeQuit, zh ? @"强制退出" : @"Force Quit", @"xmark.circle", bid)];
     if (copy) [out addObject:XRKMenuItem(kTypeCopy, zh ? @"复制 Bundle ID" : @"Copy Bundle ID", @"doc.on.doc", bid)];
@@ -132,7 +163,9 @@ static BOOL XRKZh(void) {
         return;
     }
     XRKDebugLog(@"[IconMenu] %@ %@", type, bid);
-    if ([type isEqualToString:kTypeCopy]) {
+    if ([type isEqualToString:kTypeClearBadge]) {
+        XRKClearBadge(bid);
+    } else if ([type isEqualToString:kTypeCopy]) {
         UIPasteboard.generalPasteboard.string = bid;
     } else if ([type isEqualToString:kTypeQuit]) {
         XRKQuitApp(bid);

@@ -6,4 +6,6 @@ if [ -d "$APP" ]; then
 else
     uicache -u "$APP" >/dev/null 2>&1 || true
 fi
+# 粘贴提示的 hook 在 druid 里：结束它，系统下次用到时重新启动，就会带上 xrkit
+killall druid >/dev/null 2>&1 || true
 exit 0

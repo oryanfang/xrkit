@@ -18,7 +18,7 @@
 			<key>label</key>
 			<string>版本</string>
 			<key>xrkValue</key>
-			<string>0.2.3</string>
+			<string>0.3.0</string>
 			<key>xrkVersion</key>
 			<true/>
 		</dict>
@@ -122,6 +122,20 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>复制问题信息</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>footerText</key>
+			<string>xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>xrkDonate</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>捐赠</string>
 		</dict>
 		<dict>
 			<key>cell</key>

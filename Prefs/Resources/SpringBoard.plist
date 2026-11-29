@@ -83,34 +83,6 @@
 			<string>setXrkHideSearch:specifier:</string>
 		</dict>
 		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbHideIconLabels</string>
-			<key>label</key>
-			<string>图标名称</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbHideBadges</string>
-			<key>label</key>
-			<string>通知角标</string>
-		</dict>
-		<dict>
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
@@ -217,6 +189,56 @@
 			<string>sbHideEditDone</string>
 			<key>label</key>
 			<string>编辑时隐藏「完成」</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.xyrith.xrkit/prefschanged</string>
+			<key>cell</key>
+			<string>PSLinkListCell</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>defaults</key>
+			<string>com.xyrith.xrkit</string>
+			<key>detail</key>
+			<string>PSListItemsController</string>
+			<key>key</key>
+			<string>sbUnlockPage</string>
+			<key>label</key>
+			<string>解锁后进入</string>
+			<key>shortTitles</key>
+			<array>
+				<string>系统</string>
+				<string>上次</string>
+				<string>1</string>
+				<string>2</string>
+				<string>3</string>
+				<string>4</string>
+				<string>5</string>
+			</array>
+			<key>staticTextMessage</key>
+			<string>「系统」：注销后回到第 1 页。
+「上次停留的页」：一直记住你最后停在哪一页，注销后解锁也回到那里。
+「第 N 页」：每次解锁都进入这一页（页数不够时进最后一页）。</string>
+			<key>validTitles</key>
+			<array>
+				<string>系统</string>
+				<string>上次停留的页</string>
+				<string>第 1 页</string>
+				<string>第 2 页</string>
+				<string>第 3 页</string>
+				<string>第 4 页</string>
+				<string>第 5 页</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>100</integer>
+				<integer>1</integer>
+				<integer>2</integer>
+				<integer>3</integer>
+				<integer>4</integer>
+				<integer>5</integer>
+			</array>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -351,191 +373,7 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。</string>
-			<key>label</key>
-			<string>长按图标菜单</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbMenuCopyBundleID</string>
-			<key>label</key>
-			<string>复制 Bundle ID</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbMenuForceQuit</string>
-			<key>label</key>
-			<string>强制退出</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbMenuRelaunch</string>
-			<key>label</key>
-			<string>重新打开</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSGroupCell</string>
-			<key>footerText</key>
-			<string>静止时半透明：碰到屏幕马上恢复，抬手后过一会儿再淡回去。</string>
-			<key>label</key>
-			<string>图标</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbBadgeIconColor</string>
-			<key>label</key>
-			<string>角标使用图标主色调</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbDownloadPercent</string>
-			<key>label</key>
-			<string>下载时显示百分比</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSLinkListCell</string>
-			<key>default</key>
-			<integer>0</integer>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>detail</key>
-			<string>PSListItemsController</string>
-			<key>key</key>
-			<string>sbTapHaptic</string>
-			<key>label</key>
-			<string>点按时震动</string>
-			<key>validTitles</key>
-			<array>
-				<string>关</string>
-				<string>轻</string>
-				<string>中</string>
-				<string>重</string>
-			</array>
-			<key>validValues</key>
-			<array>
-				<integer>0</integer>
-				<integer>1</integer>
-				<integer>2</integer>
-				<integer>3</integer>
-			</array>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<false/>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbIdleFade</string>
-			<key>label</key>
-			<string>静止时半透明</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSStaticTextCell</string>
-			<key>cellClass</key>
-			<string>XRKSliderCell</string>
-			<key>default</key>
-			<real>0.4</real>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbIdleFadeAlpha</string>
-			<key>label</key>
-			<string>透明度</string>
-			<key>max</key>
-			<real>1.0</real>
-			<key>min</key>
-			<real>0.1</real>
-			<key>xrkFormat</key>
-			<string>percent</string>
-			<key>xrkNameChars</key>
-			<integer>3</integer>
-			<key>xrkRequires</key>
-			<string>sbIdleFade</string>
-		</dict>
-		<dict>
-			<key>PostNotification</key>
-			<string>com.xyrith.xrkit/prefschanged</string>
-			<key>cell</key>
-			<string>PSStaticTextCell</string>
-			<key>cellClass</key>
-			<string>XRKSliderCell</string>
-			<key>default</key>
-			<real>3.0</real>
-			<key>defaults</key>
-			<string>com.xyrith.xrkit</string>
-			<key>key</key>
-			<string>sbIdleFadeDelay</string>
-			<key>label</key>
-			<string>延迟</string>
-			<key>max</key>
-			<real>10.0</real>
-			<key>min</key>
-			<real>0.5</real>
-			<key>xrkFormat</key>
-			<string>seconds</string>
-			<key>xrkNameChars</key>
-			<integer>3</integer>
-			<key>xrkRequires</key>
-			<string>sbIdleFade</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSGroupCell</string>
-			<key>footerText</key>
-			<string>截图后直接存进相册，不弹出左下角的缩略图。控制中心里的截屏模块也一样。</string>
-			<key>label</key>
-			<string>截图</string>
+			<string>截图后直接存进相册，不弹出左下角的缩略图（控制中心的截屏模块也一样）。隐藏粘贴提示：不显示顶部「已从 xx 粘贴」，从其他设备粘贴时也不弹「正在粘贴」转圈框，粘贴照常（大的内容要等传完才出现，中途没法取消）。</string>
 		</dict>
 		<dict>
 			<key>PostNotification</key>
@@ -549,7 +387,21 @@
 			<key>key</key>
 			<string>noScreenshotPreview</string>
 			<key>label</key>
-			<string>不显示左下角预览</string>
+			<string>截图不显示左下角预览</string>
+		</dict>
+		<dict>
+			<key>PostNotification</key>
+			<string>com.xyrith.xrkit/prefschanged</string>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.xyrith.xrkit</string>
+			<key>key</key>
+			<string>hidePasteBanner</string>
+			<key>label</key>
+			<string>隐藏粘贴提示</string>
 		</dict>
 	</array>
 	<key>title</key>

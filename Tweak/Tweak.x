@@ -17,6 +17,11 @@ static void XRKPrefsChanged(CFNotificationCenterRef center, void *observer,
 
 %ctor {
     @autoreleasepool {
+        // druid（系统显示粘贴提示的守护进程）：只装「隐藏粘贴提示」这一个 hook，开关值从 SpringBoard 发的通知状态里读（见 Banners.x）
+        if ([NSProcessInfo.processInfo.processName isEqualToString:@"druid"]) {
+            XRKInitDruidPaste();
+            return;
+        }
         XRKPrefs *prefs = [XRKPrefs shared];
         [prefs reload];
 
@@ -36,12 +41,16 @@ static void XRKPrefsChanged(CFNotificationCenterRef center, void *observer,
         XRKDebugLog(@"xrkit loaded into %@ (pid %d) at %@, enabled=%d",
                     NSProcessInfo.processInfo.processName, getpid(), [NSDate date], prefs.enabled);
 
-        // 总开关关闭时不安装任何 hook（切换总开关需要注销生效）
-        if (!prefs.enabled) return;
+        // 总开关关闭时不安装任何 hook（切换总开关需要注销生效）；druid 里的粘贴提示 hook 也要知道 xrkit 关了
+        if (!prefs.enabled) {
+            XRKDisableDruidPaste();
+            return;
+        }
 
         XRKInitHomeBar();
         XRKInitHomeScreen();
         XRKInitHomeGrid();
+        XRKInitHomePage();
         XRKInitDock();
         XRKInitDockRunning();
         XRKInitIcons();
@@ -52,6 +61,7 @@ static void XRKPrefsChanged(CFNotificationCenterRef center, void *observer,
         XRKInitLockScreen();
         XRKInitSwitcher();
         XRKInitScreenshot();
+        XRKInitBanners();
         XRKInitGridFull();
         XRKInitCCModules();
         gModulesLoaded = YES;

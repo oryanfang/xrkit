@@ -24,7 +24,12 @@
 #define kXRKHsHideAddWidget    @"sbHideEditAddWidget"   // 编辑模式隐藏左上「+」
 #define kXRKHsHideEditDone     @"sbHideEditDone"        // 编辑模式隐藏右上「完成」
 
+// 主屏幕 · 解锁后进入的页面
+#define kXRKSbUnlockPage       @"sbUnlockPage"          // 0 系统 / 100 上次停留的页（注销后也记得）/ 1～5 每次解锁都进第 N 页
+#define kXRKSbLastHomePage     @"sbLastHomePage"        // 上次停留的图标页（从 0 数，插件在 SpringBoard 里写）
+
 // 主屏幕 · 长按图标菜单、点按震动
+#define kXRKIconMenuClearBadge @"sbMenuClearBadge"      // 菜单加「清除角标」（图标有角标时才出现）
 #define kXRKIconMenuCopyID     @"sbMenuCopyBundleID"    // 菜单加「复制 Bundle ID」
 #define kXRKIconMenuQuit       @"sbMenuForceQuit"       // 菜单加「强制退出」（App 在运行时才出现）
 #define kXRKIconMenuRelaunch   @"sbMenuRelaunch"        // 菜单加「重新打开」（App 在运行时才出现）
@@ -74,6 +79,9 @@
 #define kXRKSwCardCorner          @"swCardCorner"           // 卡片圆角 0～2，默认 1
 #define kXRKSwCardSpacing         @"swCardSpacing"          // 卡片间距 0.5～2，默认 1
 #define kXRKSwCardYOffset         @"swCardYOffset"          // 卡片上下位置 -0.15～0.15（屏幕高度比例，负数往上），默认 0；实际位置 = 基准（≈ 系统原位）+ 这个值
+
+// 系统横幅
+#define kXRKHidePasteBanner       @"hidePasteBanner"        // 隐藏「已从 xx 粘贴」的提示（只拦显示，粘贴照常）
 
 // 截图
 #define kXRKNoScreenshotPreview   @"noScreenshotPreview"    // 截图不显示左下角预览，直接存相册

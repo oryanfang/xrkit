@@ -8,6 +8,7 @@ struct Entry { let file: String; let label: String; let symbol: String; let colo
 
 let entries = [
     Entry(file: "SpringBoard",   label: "主屏幕",   symbol: "apps.iphone",             color: NSColor(srgbRed: 0.00, green: 0.48, blue: 1.00, alpha: 1)),
+    Entry(file: "Icons",         label: "图标",     symbol: "app.badge.fill",          color: NSColor(srgbRed: 1.00, green: 0.23, blue: 0.19, alpha: 1)),
     Entry(file: "LockScreen",    label: "锁屏",     symbol: "lock.fill",               color: NSColor(srgbRed: 0.35, green: 0.34, blue: 0.84, alpha: 1)),
     Entry(file: "ControlCenter", label: "控制中心", symbol: "switch.2",                color: NSColor(srgbRed: 0.56, green: 0.56, blue: 0.58, alpha: 1)),
     Entry(file: "Switcher",      label: "多任务",   symbol: "square.stack.3d.up.fill", color: NSColor(srgbRed: 1.00, green: 0.58, blue: 0.00, alpha: 1)),

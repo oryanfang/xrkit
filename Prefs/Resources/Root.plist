@@ -46,6 +46,18 @@
 			<key>detail</key>
 			<string>XRKSubListController</string>
 			<key>icon</key>
+			<string>Icons.png</string>
+			<key>label</key>
+			<string>图标</string>
+			<key>plistName</key>
+			<string>Icons</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>detail</key>
+			<string>XRKSubListController</string>
+			<key>icon</key>
 			<string>LockScreen.png</string>
 			<key>label</key>
 			<string>锁屏</string>

@@ -71,6 +71,7 @@ PAGES["Root"] = ("xrkit", [
     switch("启用 xrkit", "enabled", True, respring=True),
     group(),
     link("主屏幕", "SpringBoard", "SpringBoard.png"),
+    link("图标", "Icons", "Icons.png"),
     link("锁屏", "LockScreen", "LockScreen.png"),
     link("控制中心", "ControlCenter", "ControlCenter.png"),
     link("多任务", "Switcher", "Switcher.png"),
@@ -97,6 +98,9 @@ PAGES["About"] = ("关于", [
     button("软件源", "xrkOpenRepo"),
     button("反馈问题", "xrkOpenIssues"),
     button("复制问题信息", "xrkCopyInfo"),
+    # 捐赠：打开微信赞赏码页（XRKDonateController）
+    group(None, "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。"),
+    button("捐赠", "xrkDonate"),
     group(None, "把 xrkit 的所有开关和滑块恢复成默认值，多任务里锁定的 App 也会清空。完成后需要注销。"),
     button("重置所有设置", "xrkResetAll"),
 ])
@@ -110,8 +114,6 @@ PAGES["SpringBoard"] = ("主屏幕", [
     # 不存 xrkit 偏好，直接读写系统设置（XRKRootListController.m 里的 xrkHideSearch）
     {"cell": "PSSwitchCell", "label": "底部搜索按钮", "id": "xrkHideSearch",
      "get": "xrkHideSearch:", "set": "setXrkHideSearch:specifier:"},
-    switch("图标名称", "sbHideIconLabels"),
-    switch("通知角标", "sbHideBadges"),
 
     group("布局", "行列数只能比系统多，图标放不下时会自动缩小一点；改回系统后，多出来的图标会被挪到后面的页。"
                  "隐藏「完成」后，点按空白处或从底部上滑退出编辑。"),
@@ -119,6 +121,10 @@ PAGES["SpringBoard"] = ("主屏幕", [
     choice("每页行数", "sbRows", [6, 7, 8], ["6 行（系统）", "7 行", "8 行"], 6, short=["6", "7", "8"], respring=True),
     switch("编辑时隐藏「+」", "sbHideEditAddWidget"),
     switch("编辑时隐藏「完成」", "sbHideEditDone"),
+    choice("解锁后进入", "sbUnlockPage", [0, 100, 1, 2, 3, 4, 5],
+           ["系统", "上次停留的页", "第 1 页", "第 2 页", "第 3 页", "第 4 页", "第 5 页"], 0,
+           short=["系统", "上次", "1", "2", "3", "4", "5"],
+           message="「系统」：注销后回到第 1 页。\n「上次停留的页」：一直记住你最后停在哪一页，注销后解锁也回到那里。\n「第 N 页」：每次解锁都进入这一页（页数不够时进最后一页）。"),
 
     group("文件夹", "显示第一个 App 的图标时，文件夹的角标照常显示，点按仍是打开文件夹。"),
     switch("隐藏文件夹背景", "sbHideFolderBackground"),
@@ -130,21 +136,30 @@ PAGES["SpringBoard"] = ("主屏幕", [
     choice("图标数量", "dockIconCount", [3, 4, 5, 6], ["3 个", "4 个（系统）", "5 个", "6 个"], 4,
            short=["3", "4", "5", "6"], message="6 个时图标会自动缩小一点才放得下。", respring=True),
 
-    group("长按图标菜单", "「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。"),
-    switch("复制 Bundle ID", "sbMenuCopyBundleID"),
-    switch("强制退出", "sbMenuForceQuit"),
-    switch("重新打开", "sbMenuRelaunch"),
+    group(None, "截图后直接存进相册，不弹出左下角的缩略图（控制中心的截屏模块也一样）。"
+                 "隐藏粘贴提示：不显示顶部「已从 xx 粘贴」，从其他设备粘贴时也不弹「正在粘贴」转圈框，粘贴照常（大的内容要等传完才出现，中途没法取消）。"),
+    switch("截图不显示左下角预览", "noScreenshotPreview"),
+    switch("隐藏粘贴提示", "hidePasteBanner"),
+])
 
-    group("图标", "静止时半透明：碰到屏幕马上恢复，抬手后过一会儿再淡回去。"),
-    switch("角标使用图标主色调", "sbBadgeIconColor"),
+PAGES["Icons"] = ("图标", [
+    group("显示", "静止时半透明：碰到屏幕马上恢复，抬手后过一会儿再淡回去。"),
+    switch("隐藏图标名称", "sbHideIconLabels"),
     switch("下载时显示百分比", "sbDownloadPercent"),
     choice("点按时震动", "sbTapHaptic", [0, 1, 2, 3], ["关", "轻", "中", "重"], 0),
     switch("静止时半透明", "sbIdleFade"),
     slider("透明度", "sbIdleFadeAlpha", 0.4, 0.1, 1.0, "percent", 3, requires="sbIdleFade"),
     slider("延迟", "sbIdleFadeDelay", 3.0, 0.5, 10.0, "seconds", 3, requires="sbIdleFade"),
 
-    group("截图", "截图后直接存进相册，不弹出左下角的缩略图。控制中心里的截屏模块也一样。"),
-    switch("不显示左下角预览", "noScreenshotPreview"),
+    group("角标"),
+    switch("隐藏通知角标", "sbHideBadges"),
+    switch("角标使用图标主色调", "sbBadgeIconColor"),
+
+    group("长按图标菜单", "「清除角标」只在图标有角标时出现。「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。"),
+    switch("清除角标", "sbMenuClearBadge"),
+    switch("复制 Bundle ID", "sbMenuCopyBundleID"),
+    switch("强制退出", "sbMenuForceQuit"),
+    switch("重新打开", "sbMenuRelaunch"),
 ])
 
 PAGES["LockScreen"] = ("锁屏", [
@@ -227,7 +242,7 @@ EN = {
     "软件源与反馈": "Source & Feedback",
     "软件源地址：https://oryanfang.github.io/repo/\n「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。":
         "Source: https://oryanfang.github.io/repo/\n\"Copy Debug Info\" copies the xrkit and iOS versions, device model and changed settings (locked apps as a count only) for pasting into a report.",
-    "软件源": "Source", "反馈问题": "Report an Issue", "复制问题信息": "Copy Debug Info",
+    "软件源": "Source", "反馈问题": "Report an Issue", "捐赠": "Donate", "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。": "xrkit is free. If you like it, you can buy the author a coffee.", "截屏后打开微信 › 扫一扫 › 相册，选这张截图。": "Take a screenshot, then in WeChat tap Scan › Album and choose it. WeChat accepts Visa and Mastercard.", "打开微信": "Open WeChat", "复制问题信息": "Copy Debug Info",
     "把 xrkit 的所有开关和滑块恢复成默认值，多任务里锁定的 App 也会清空。完成后需要注销。":
         "Restores every xrkit switch and slider to its default and clears locked apps in the App Switcher. Respring afterwards.",
     "重置所有设置": "Reset All Settings",
@@ -291,8 +306,23 @@ EN = {
     "长按图标菜单": "Icon Menu",
     "「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。":
         "\"Force Quit\" and \"Relaunch\" only appear while the app is running. Force Quit also removes its card from the App Switcher.",
+    "图标": "Icons", "显示": "Display", "角标": "Badges",
+    "隐藏图标名称": "Hide Icon Labels", "隐藏通知角标": "Hide Notification Badges", "清除角标": "Clear Badge",
+    "「清除角标」只在图标有角标时出现。「强制退出」「重新打开」只在 App 正在运行时出现；强制退出会顺便把多任务里的卡片划掉。":
+        "\"Clear Badge\" only appears when the icon has a badge. \"Force Quit\" and \"Relaunch\" only appear while the app is running. Force Quit also removes its card from the App Switcher.",
     "复制 Bundle ID": "Copy Bundle ID", "强制退出": "Force Quit", "重新打开": "Relaunch",
     "点按时震动": "Haptic on Tap", "轻": "Light", "中": "Medium", "重": "Strong",
+    "解锁后进入": "After Unlock", "系统": "System", "上次停留的页": "Last Page", "上次": "Last",
+    "第 1 页": "Page 1", "第 2 页": "Page 2", "第 3 页": "Page 3", "第 4 页": "Page 4", "第 5 页": "Page 5",
+    "「系统」：注销后回到第 1 页。\n「上次停留的页」：一直记住你最后停在哪一页，注销后解锁也回到那里。\n「第 N 页」：每次解锁都进入这一页（页数不够时进最后一页）。":
+        "System: back to page 1 after a respring.\nLast Page: remembers the page you were on, even across resprings.\nPage N: opens this page every time you unlock (or the last page if there are fewer).",
+    "提示": "Banners",
+    "只隐藏屏幕顶部那条提示，粘贴本身照常。从其他设备（通用剪贴板）粘贴的提示也会隐藏。":
+        "Only hides the banner at the top of the screen; pasting still works. Also hides it when pasting from another device (Universal Clipboard).",
+    "隐藏粘贴提示": "Hide Paste Alerts",
+    "截图不显示左下角预览": "No Screenshot Thumbnail",
+    "截图后直接存进相册，不弹出左下角的缩略图（控制中心的截屏模块也一样）。隐藏粘贴提示：不显示顶部「已从 xx 粘贴」，从其他设备粘贴时也不弹「正在粘贴」转圈框，粘贴照常（大的内容要等传完才出现，中途没法取消）。":
+        "Screenshots go straight to Photos without the thumbnail in the corner (the Screenshot control too). Hide Paste Alerts: no \"Pasted from…\" banner, and no \"Pasting from…\" spinner when pasting from another device. Pasting still works (large items appear once they finish transferring, and can't be cancelled midway).",
     "编辑时隐藏「+」": "Hide \"+\" While Editing", "编辑时隐藏「完成」": "Hide \"Done\" While Editing",
     "隐藏名称和图标": "Hide Titles and Icons", "长按锁定 App": "Long-Press to Lock", "往下拉清除全部": "Pull Down to Clear All",
     "卡片格式": "Card Style", "100% / 0% 是默认样子，下次打开多任务生效；「iPad」样式下要注销才生效。":
@@ -314,7 +344,7 @@ EN = {
     "已重置": "Reset Done", "有些设置要注销后才会完全恢复，现在注销吗？": "Some settings only fully reset after a respring. Respring now?",
     "稍后": "Later", "%.1f 秒": "%.1f s",
 }
-CODE_STRINGS = ["需注销", "注销", "确定要注销（重启 SpringBoard）吗？", "取消", "有新版 %@", "在 Sileo 中添加", "复制地址",
+CODE_STRINGS = ["截屏后打开微信 › 扫一扫 › 相册，选这张截图。", "打开微信", "需注销", "注销", "确定要注销（重启 SpringBoard）吗？", "取消", "有新版 %@", "在 Sileo 中添加", "复制地址",
                 "已复制", "好", "重置", "xrkit 的所有开关和滑块都会恢复默认，多任务里锁定的 App 也会清空。确定吗？", "已重置",
                 "有些设置要注销后才会完全恢复，现在注销吗？", "稍后", "%.1f 秒", "重置所有设置", "软件源"]
 

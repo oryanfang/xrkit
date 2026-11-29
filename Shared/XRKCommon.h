@@ -113,6 +113,7 @@ void XRKSetHiddenByUs(UIView *view, BOOL hide);
 void XRKInitHomeBar(void);
 void XRKInitHomeScreen(void);
 void XRKInitHomeGrid(void);
+void XRKInitHomePage(void);
 void XRKInitIconMenu(void);
 void XRKInitDock(void);
 void XRKInitDockRunning(void);
@@ -123,6 +124,9 @@ void XRKInitControlCenter(void);
 void XRKInitLockScreen(void);
 void XRKInitSwitcher(void);
 void XRKInitScreenshot(void);
+void XRKInitBanners(void);
+void XRKInitDruidPaste(void);     // 只在 druid 进程里调
+void XRKDisableDruidPaste(void);  // xrkit 总开关关着时：告诉 druid 不要隐藏
 void XRKInitGridFull(void);
 BOOL XRKInitCCModules(void);          // 控制中心模块加载器，返回是否启用（SpringBoard + 设置）
 void XRKInitCCModulesSettings(void);  // 设置页的模块名字 / 图标（只在设置进程）
