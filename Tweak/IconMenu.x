@@ -26,8 +26,7 @@
 @end
 
 @interface NSObject (XRKIconMenu)
-- (id)badgeValue;
-- (void)setBadgeValue:(id)value;
+- (void)setBadgeValue:(id)value;   // SBApplication：参数是对象
 - (instancetype)initWithBundleIdentifier:(NSString *)bid;
 - (void)setBadgeNumber:(NSInteger)number withCompletionHandler:(void (^)(NSError *))handler;
 + (instancetype)sharedInstance;
@@ -114,8 +113,9 @@ static BOOL XRKZh(void) {
 // （UNUserNotificationCenter -initWithBundleIdentifier: + -setBadgeNumber:withCompletionHandler:，改的是源头，
 // 不然 App 下次更新角标时旧数字可能又回来）。
 
+// ⚠️ 不能用 -[SBIcon badgeValue]：它返回 NSInteger（= badgeNumberOrString.integerValue），当成对象会让 SpringBoard 崩溃
 static BOOL XRKHasBadge(id icon) {
-    id v = [icon respondsToSelector:@selector(badgeValue)] ? [icon badgeValue] : nil;
+    id v = [icon respondsToSelector:@selector(badgeNumberOrString)] ? ((id (*)(id, SEL))objc_msgSend)(icon, @selector(badgeNumberOrString)) : nil;
     if ([v isKindOfClass:[NSNumber class]]) return [v integerValue] != 0;
     if ([v isKindOfClass:[NSString class]]) return [v length] > 0;
     return v != nil;
