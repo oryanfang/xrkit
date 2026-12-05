@@ -7,8 +7,8 @@ void XRKDebugReset(void) {
 #endif
 }
 
-void XRKDebugLog(NSString *format, ...) {
 #if XRK_DEBUG
+void XRKDebugLog(NSString *format, ...) {
     va_list args;
     va_start(args, format);
     NSString *line = [[NSString alloc] initWithFormat:format arguments:args];
@@ -27,8 +27,8 @@ void XRKDebugLog(NSString *format, ...) {
     [handle seekToEndOfFile];
     [handle writeData:[[line stringByAppendingString:@"\n"] dataUsingEncoding:NSUTF8StringEncoding]];
     [handle closeFile];
-#endif
 }
+#endif
 
 #if XRK_DEBUG
 static double XRKCPUSeconds(void) {

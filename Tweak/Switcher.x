@@ -32,6 +32,7 @@
 - (NSArray<SBAppLayout *> *)recentAppLayouts;
 - (void)deleteAppLayoutForDisplayItem:(SBDisplayItem *)item;
 - (void)dismissMainSwitcherNoninteractivelyAnimated:(BOOL)animated;
+- (BOOL)isAnySwitcherVisible;
 @end
 
 @interface SBMixedGridSwitcherModifier : NSObject
@@ -480,6 +481,10 @@ static void XRKCancelSystemGestures(UIView *view, UIGestureRecognizer *keep, int
 }
 
 - (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gr {
+    // 前台 App 本身也装在 SBFluidSwitcherItemContainer 里：在 App 里从顶部（控制中心、灵动岛）往下滑，
+    // 触摸会落到这张"全屏卡片"上，不挡的话会被当成「往下拉清除全部」把前台 App 也杀掉。只在多任务界面打开时生效
+    SBMainSwitcherControllerCoordinator *coord = [XRKClass("SBMainSwitcherControllerCoordinator") sharedInstance];
+    if (![coord isAnySwitcherVisible]) return NO;
     if ([gr isKindOfClass:[UILongPressGestureRecognizer class]]) return XRKOn(kXRKSwLockApps);
     if (![gr isKindOfClass:[UIPanGestureRecognizer class]] || !XRKOn(kXRKSwPullDownClear)) return NO;
     // 只认"明显往下"的拖动：上滑关单个、左右滑翻卡片都不受影响
@@ -510,6 +515,7 @@ static void XRKCancelSystemGestures(UIView *view, UIGestureRecognizer *keep, int
     if (gr.state != UIGestureRecognizerStateEnded) return;
     CGPoint t = [gr translationInView:gr.view];
     if (t.y < 90) return;
+    XRKDebugLog(@"[Switcher] pull-down clear, dy=%.0f", t.y);
     [[[UIImpactFeedbackGenerator alloc] initWithStyle:UIImpactFeedbackStyleHeavy] impactOccurred];
     XRKClearAllApps();
 }
@@ -584,7 +590,7 @@ void XRKInitSwitcher(void) {
     BOOL gesturesOK = XRKResponds("SBFluidSwitcherItemContainer", @[@"appLayout", @"_handlePageViewTap:"]) &&
                       XRKResponds("SBFluidSwitcherItemContainerHeaderView", @[@"titleItems"]) &&
                       XRKResponds("SBMainSwitcherControllerCoordinator", @[@"recentAppLayouts", @"deleteAppLayoutForDisplayItem:",
-                                                                           @"dismissMainSwitcherNoninteractivelyAnimated:"]);
+                                                                           @"dismissMainSwitcherNoninteractivelyAnimated:", @"isAnySwitcherVisible"]);
     XRKDebugLog(@"[Switcher] layout=%d titles=%d lock=%d gestures=%d", layoutOK, titlesOK, lockOK, gesturesOK);
 
     if (layoutOK) %init(XRKSwitcherLayout);
