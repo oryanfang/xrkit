@@ -97,6 +97,7 @@ PAGES["About"] = ("关于", [
     group("软件源与反馈", "软件源地址：https://oryanfang.github.io/repo/\n「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。"),
     button("软件源", "xrkOpenRepo"),
     button("反馈问题", "xrkOpenIssues"),
+    button("Discord", "xrkOpenDiscord"),
     button("复制问题信息", "xrkCopyInfo"),
     # 捐赠：打开微信赞赏码页（XRKDonateController）
     group(None, "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。"),

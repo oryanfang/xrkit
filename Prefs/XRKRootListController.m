@@ -8,6 +8,8 @@ NSInteger gXRKPrefsLanguage = -1;
 
 // 公开仓库：反馈（Issues）和检查更新（Releases）都用它
 static NSString *const kXRKRepo = @"oryanfang/xrkit";
+// 经软件源里的跳转页打开，换邀请链接时只改那一页，不用发新版
+static NSString *const kXRKDiscordURL = @"https://oryanfang.github.io/repo/discord/";
 // 软件源（GitHub Pages）
 static NSString *const kXRKSourceURL = @"https://oryanfang.github.io/repo/";
 
@@ -275,6 +277,10 @@ static BOOL XRKVersionNewer(NSString *a, NSString *b) {
 
 - (void)xrkDonate {
     [self.navigationController pushViewController:[XRKDonateController new] animated:YES];
+}
+
+- (void)xrkOpenDiscord {
+    [UIApplication.sharedApplication openURL:[NSURL URLWithString:kXRKDiscordURL] options:@{} completionHandler:nil];
 }
 
 - (void)xrkOpenIssues {

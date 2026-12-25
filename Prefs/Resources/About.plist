@@ -18,7 +18,7 @@
 			<key>label</key>
 			<string>版本</string>
 			<key>xrkValue</key>
-			<string>0.3.2</string>
+			<string>0.3.3</string>
 			<key>xrkVersion</key>
 			<true/>
 		</dict>
@@ -114,6 +114,14 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>反馈问题</string>
+		</dict>
+		<dict>
+			<key>action</key>
+			<string>xrkOpenDiscord</string>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>label</key>
+			<string>Discord</string>
 		</dict>
 		<dict>
 			<key>action</key>
