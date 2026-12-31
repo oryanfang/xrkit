@@ -84,12 +84,16 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Battery While Charging</string>
 	<key>充电时电量显示在锁屏底部两个按钮中间。</key>
 	<string>While charging, the battery level shows between the two buttons at the bottom.</string>
+	<key>先在帖子里说说问题就好。需要看日志时，把图片私信发给作者。图片里有已装插件的清单，不要贴到公开的帖子里。</key>
+	<string>Start by describing the problem in a post. If the author needs logs, send this image in a private message. It lists your installed tweaks, so don't post it publicly.</string>
 	<key>关</key>
 	<string>Off</string>
 	<key>关于</key>
 	<string>About</string>
 	<key>减少图标数量前，先把多出来的图标拖出 Dock，否则会被系统挪到主屏幕其他位置。</key>
 	<string>Before lowering the icon count, drag the extra icons out of the Dock, or the system will move them elsewhere on the Home Screen.</string>
+	<key>分享图片</key>
+	<string>Share Image</string>
 	<key>卡片</key>
 	<string>Cards</string>
 	<key>卡片格式</key>
@@ -100,6 +104,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Cancel</string>
 	<key>只在 iOS 17.3.1 上测试过。需要 roothide 越狱环境，只装了巨魔的手机用不了。打开本页时会到 GitHub 查一次有没有新版本。</key>
 	<string>Only tested on iOS 17.3.1. Requires a roothide jailbreak; it won't work with TrollStore alone. Opening this page checks GitHub once for a new version.</string>
+	<key>可以直接把图片分享出去</key>
+	<string>You can share the image directly instead.</string>
 	<key>右上角控制中心提示条</key>
 	<string>Control Center Hint</string>
 	<key>启用 xrkit</key>
@@ -110,16 +116,20 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Icons</string>
 	<key>图标数量</key>
 	<string>Icon Count</string>
+	<key>图片没有存进相册</key>
+	<string>Couldn't Save to Photos</string>
 	<key>圆角</key>
 	<string>Corners</string>
+	<key>在 GitHub 上反馈</key>
+	<string>Report on GitHub</string>
 	<key>在 Sileo 中添加</key>
 	<string>Add to Sileo</string>
+	<key>复制</key>
+	<string>Copy</string>
 	<key>复制 Bundle ID</key>
 	<string>Copy Bundle ID</string>
 	<key>复制地址</key>
 	<string>Copy URL</string>
-	<key>复制问题信息</key>
-	<string>Copy Debug Info</string>
 	<key>外观</key>
 	<string>Appearance</string>
 	<key>多任务</key>
@@ -128,12 +138,16 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Size</string>
 	<key>好</key>
 	<string>OK</string>
+	<key>存为图片</key>
+	<string>Save Image</string>
 	<key>完全隐藏</key>
 	<string>Always Hide</string>
 	<key>实验</key>
 	<string>Experimental</string>
 	<key>已复制</key>
 	<string>Copied</string>
+	<key>已存到相册</key>
+	<string>Saved to Photos</string>
 	<key>已重置</key>
 	<string>Reset Done</string>
 	<key>布局</key>
@@ -146,6 +160,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Delay</string>
 	<key>强制退出</key>
 	<string>Force Quit</string>
+	<key>当时在做什么，出了什么问题</key>
+	<string>What were you doing, and what went wrong?</string>
 	<key>往下拉清除全部</key>
 	<string>Pull Down to Clear All</string>
 	<key>截图不显示左下角预览</key>
@@ -164,6 +180,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Open WeChat</string>
 	<key>把 xrkit 的所有开关和滑块恢复成默认值，多任务里锁定的 App 也会清空。完成后需要注销。</key>
 	<string>Restores every xrkit switch and slider to its default and clears locked apps in the App Switcher. Respring afterwards.</string>
+	<key>报告里有 xrkit 版本、iOS 版本、机型、改过的设置（锁定的 App 只写数量）、已装的插件和最近的崩溃记录，不含设备标识和文件路径。全文在下面。</key>
+	<string>The report has the xrkit and iOS versions, device model, changed settings (locked apps as a count only), installed tweaks and recent crash logs. No device identifiers or file paths. The full text is below.</string>
 	<key>捐赠</key>
 	<string>Donate</string>
 	<key>排列样式</key>
@@ -196,6 +214,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Corner Radius</string>
 	<key>模块背景</key>
 	<string>Module Background</string>
+	<key>正在整理…</key>
+	<string>Preparing…</string>
 	<key>每页列数</key>
 	<string>Columns</string>
 	<key>每页行数</key>
@@ -238,6 +258,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Page 4</string>
 	<key>第 5 页</key>
 	<string>Page 5</string>
+	<key>粘贴到私信里发给作者就可以了</key>
+	<string>Paste it into a private message to the author.</string>
 	<key>系统</key>
 	<string>System</string>
 	<key>系统（堆叠）</key>
@@ -273,9 +295,9 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<key>软件源与反馈</key>
 	<string>Source &amp; Feedback</string>
 	<key>软件源地址：https://oryanfang.github.io/repo/
-「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。</key>
+「反馈问题」会整理一份问题报告，先看全文，再存成带二维码的图片私信给作者，或者去 GitHub 提。</key>
 	<string>Source: https://oryanfang.github.io/repo/
-"Copy Debug Info" copies the xrkit and iOS versions, device model and changed settings (locked apps as a count only) for pasting into a report.</string>
+"Report an Issue" puts together a problem report. Read it first, then send it to the author as an image with a QR code in a private message, or open an issue on GitHub.</string>
 	<key>轻</key>
 	<string>Light</string>
 	<key>运行中的 App 显示白点</key>
@@ -328,6 +350,8 @@ iPad: the iPad App Switcher and gestures. Has a freeze guard: if it hangs for mo
 	<string>Hide Notification Badges</string>
 	<key>需注销</key>
 	<string>Respring</string>
+	<key>需要看日志时，把这张图私信发给作者</key>
+	<string>If the author needs logs, send this image in a private message.</string>
 	<key>静止时半透明</key>
 	<string>Fade When Idle</string>
 	<key>静止时半透明：碰到屏幕马上恢复，抬手后过一会儿再淡回去。</key>

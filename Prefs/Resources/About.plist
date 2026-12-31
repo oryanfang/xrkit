@@ -18,7 +18,7 @@
 			<key>label</key>
 			<string>版本</string>
 			<key>xrkValue</key>
-			<string>0.3.3</string>
+			<string>0.3.4</string>
 			<key>xrkVersion</key>
 			<true/>
 		</dict>
@@ -95,7 +95,7 @@
 			<string>PSGroupCell</string>
 			<key>footerText</key>
 			<string>软件源地址：https://oryanfang.github.io/repo/
-「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。</string>
+「反馈问题」会整理一份问题报告，先看全文，再存成带二维码的图片私信给作者，或者去 GitHub 提。</string>
 			<key>label</key>
 			<string>软件源与反馈</string>
 		</dict>
@@ -122,14 +122,6 @@
 			<string>PSButtonCell</string>
 			<key>label</key>
 			<string>Discord</string>
-		</dict>
-		<dict>
-			<key>action</key>
-			<string>xrkCopyInfo</string>
-			<key>cell</key>
-			<string>PSButtonCell</string>
-			<key>label</key>
-			<string>复制问题信息</string>
 		</dict>
 		<dict>
 			<key>cell</key>

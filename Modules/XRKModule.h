@@ -22,6 +22,9 @@
 - (void)refreshState;
 @end
 
+// 锁屏 / 解锁广播（Tweak/CCModules.x 在 SBLockScreenManager -_setUILocked: 后发），userInfo[@"locked"] 是 NSNumber(BOOL)
+#define XRK_UI_LOCK_NOTIFICATION @"com.xyrith.xrkit.ui-lock-changed"
+
 static inline UIImage *XRKGlyph(NSString *symbol) {
     UIImageSymbolConfiguration *cfg = [UIImageSymbolConfiguration configurationWithPointSize:22 weight:UIImageSymbolWeightMedium];
     return [[UIImage systemImageNamed:symbol withConfiguration:cfg] imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];

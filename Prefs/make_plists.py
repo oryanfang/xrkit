@@ -94,11 +94,10 @@ PAGES["About"] = ("关于", [
     # 设置页语言（只影响设置页，XRKLocalize.h）：0 跟随系统 / 1 中文 / 2 English；改了马上重新加载，不用注销
     group(),
     choice("语言", "prefsLanguage", [0, 1, 2], ["跟随系统", "中文", "English"], 0, short=["跟随系统", "中文", "English"]),
-    group("软件源与反馈", "软件源地址：https://oryanfang.github.io/repo/\n「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。"),
+    group("软件源与反馈", "软件源地址：https://oryanfang.github.io/repo/\n「反馈问题」会整理一份问题报告，先看全文，再存成带二维码的图片私信给作者，或者去 GitHub 提。"),
     button("软件源", "xrkOpenRepo"),
     button("反馈问题", "xrkOpenIssues"),
     button("Discord", "xrkOpenDiscord"),
-    button("复制问题信息", "xrkCopyInfo"),
     # 捐赠：打开微信赞赏码页（XRKDonateController）
     group(None, "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。"),
     button("捐赠", "xrkDonate"),
@@ -241,9 +240,9 @@ EN = {
         "Only tested on iOS 17.3.1. Requires a roothide jailbreak; it won't work with TrollStore alone. Opening this page checks GitHub once for a new version.",
     "版本": "Version", "作者": "Author", "适用系统": "Supported iOS", "越狱环境": "Jailbreak",
     "软件源与反馈": "Source & Feedback",
-    "软件源地址：https://oryanfang.github.io/repo/\n「复制问题信息」会复制 xrkit 版本、iOS 版本、机型和改过的设置（锁定的 App 只写数量），可以贴进反馈里。":
-        "Source: https://oryanfang.github.io/repo/\n\"Copy Debug Info\" copies the xrkit and iOS versions, device model and changed settings (locked apps as a count only) for pasting into a report.",
-    "软件源": "Source", "反馈问题": "Report an Issue", "捐赠": "Donate", "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。": "xrkit is free. If you like it, you can buy the author a coffee.", "截屏后打开微信 › 扫一扫 › 相册，选这张截图。": "Take a screenshot, then in WeChat tap Scan › Album and choose it. WeChat accepts Visa and Mastercard.", "打开微信": "Open WeChat", "复制问题信息": "Copy Debug Info",
+    "软件源地址：https://oryanfang.github.io/repo/\n「反馈问题」会整理一份问题报告，先看全文，再存成带二维码的图片私信给作者，或者去 GitHub 提。":
+        "Source: https://oryanfang.github.io/repo/\n\"Report an Issue\" puts together a problem report. Read it first, then send it to the author as an image with a QR code in a private message, or open an issue on GitHub.",
+    "软件源": "Source", "反馈问题": "Report an Issue", "捐赠": "Donate", "xrkit 免费使用。喜欢的话可以请作者喝杯咖啡。": "xrkit is free. If you like it, you can buy the author a coffee.", "截屏后打开微信 › 扫一扫 › 相册，选这张截图。": "Take a screenshot, then in WeChat tap Scan › Album and choose it. WeChat accepts Visa and Mastercard.", "打开微信": "Open WeChat",
     "把 xrkit 的所有开关和滑块恢复成默认值，多任务里锁定的 App 也会清空。完成后需要注销。":
         "Restores every xrkit switch and slider to its default and clears locked apps in the App Switcher. Respring afterwards.",
     "重置所有设置": "Reset All Settings",
@@ -344,8 +343,21 @@ EN = {
         "All xrkit switches and sliders will go back to their defaults and locked apps will be cleared. Continue?",
     "已重置": "Reset Done", "有些设置要注销后才会完全恢复，现在注销吗？": "Some settings only fully reset after a respring. Respring now?",
     "稍后": "Later", "%.1f 秒": "%.1f s",
+    # 反馈问题页（XRKFeedbackController）
+    "当时在做什么，出了什么问题": "What were you doing, and what went wrong?",
+    "报告里有 xrkit 版本、iOS 版本、机型、改过的设置（锁定的 App 只写数量）、已装的插件和最近的崩溃记录，不含设备标识和文件路径。全文在下面。":
+        "The report has the xrkit and iOS versions, device model, changed settings (locked apps as a count only), installed tweaks and recent crash logs. No device identifiers or file paths. The full text is below.",
+    "正在整理…": "Preparing…", "分享图片": "Share Image", "复制": "Copy", "在 GitHub 上反馈": "Report on GitHub",
+    "先在帖子里说说问题就好。需要看日志时，把图片私信发给作者。图片里有已装插件的清单，不要贴到公开的帖子里。":
+        "Start by describing the problem in a post. If the author needs logs, send this image in a private message. It lists your installed tweaks, so don't post it publicly.",
+    "粘贴到私信里发给作者就可以了": "Paste it into a private message to the author.",
+    "存为图片": "Save Image", "已存到相册": "Saved to Photos", "需要看日志时，把这张图私信发给作者": "If the author needs logs, send this image in a private message.",
+    "图片没有存进相册": "Couldn't Save to Photos", "可以直接把图片分享出去": "You can share the image directly instead.",
 }
-CODE_STRINGS = ["截屏后打开微信 › 扫一扫 › 相册，选这张截图。", "打开微信", "需注销", "注销", "确定要注销（重启 SpringBoard）吗？", "取消", "有新版 %@", "在 Sileo 中添加", "复制地址",
+CODE_STRINGS = ["当时在做什么，出了什么问题", "报告里有 xrkit 版本、iOS 版本、机型、改过的设置（锁定的 App 只写数量）、已装的插件和最近的崩溃记录，不含设备标识和文件路径。全文在下面。",
+                "正在整理…", "分享图片", "复制", "在 GitHub 上反馈", "先在帖子里说说问题就好。需要看日志时，把图片私信发给作者。图片里有已装插件的清单，不要贴到公开的帖子里。",
+                "粘贴到私信里发给作者就可以了", "反馈问题", "存为图片", "已存到相册", "需要看日志时，把这张图私信发给作者", "图片没有存进相册", "可以直接把图片分享出去",
+                "截屏后打开微信 › 扫一扫 › 相册，选这张截图。", "打开微信", "需注销", "注销", "确定要注销（重启 SpringBoard）吗？", "取消", "有新版 %@", "在 Sileo 中添加", "复制地址",
                 "已复制", "好", "重置", "xrkit 的所有开关和滑块都会恢复默认，多任务里锁定的 App 也会清空。确定吗？", "已重置",
                 "有些设置要注销后才会完全恢复，现在注销吗？", "稍后", "%.1f 秒", "重置所有设置", "软件源"]
 

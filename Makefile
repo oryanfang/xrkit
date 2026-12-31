@@ -10,7 +10,8 @@ INSTALL_TARGET_PROCESSES = SpringBoard Preferences
 include $(THEOS)/makefiles/common.mk
 
 TWEAK_NAME = xrkit
-xrkit_FILES = $(wildcard Tweak/*.x Tweak/*.xm Tweak/*.m) $(wildcard Shared/*.m)
+# XRKReport 只给设置页的「反馈问题」用，不编进 SpringBoard
+xrkit_FILES = $(wildcard Tweak/*.x Tweak/*.xm Tweak/*.m) $(filter-out Shared/XRKReport.m,$(wildcard Shared/*.m))
 xrkit_CFLAGS = -fobjc-arc -IShared
 ifneq ($(FINALPACKAGE),1)
 xrkit_CFLAGS += -DXRK_DEBUG=1

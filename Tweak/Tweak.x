@@ -37,6 +37,8 @@ static void XRKPrefsChanged(CFNotificationCenterRef center, void *observer,
                                         XRKPrefsChanged, CFSTR(XRK_PREFS_CHANGED), NULL,
                                         CFNotificationSuspensionBehaviorCoalesce);
 
+        XRKInitPhotoSaver();
+
         XRKDebugReset();
         XRKDebugLog(@"xrkit loaded into %@ (pid %d) at %@, enabled=%d",
                     NSProcessInfo.processInfo.processName, getpid(), [NSDate date], prefs.enabled);

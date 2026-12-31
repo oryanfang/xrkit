@@ -45,9 +45,13 @@ Objective‑C / Logos, built with Theos, for **roothide** jailbreaks. Made for i
 - Mac‑style Dock: dots under running apps, and recent apps to the right of a divider.
 
 **About page**
-- Language (System / 中文 / English), check for a new version (opens xrkit in Sileo), report an issue, copy debug info (versions, device model and changed settings; not which apps you locked), reset all settings, donate.
+- Language (System / 中文 / English), check for a new version (opens xrkit in Sileo), report an issue (see Privacy below), Discord, reset all settings, donate.
 
 Settings live in Settings › xrkit. Some options need a respring; the settings page marks them.
+
+## Privacy
+
+xrkit doesn't collect or upload anything. "Report an Issue" only puts a report together on the device: the xrkit and iOS versions, device model, settings you changed (locked apps as a count only), installed tweaks and recent crash logs of SpringBoard, Settings and druid. Device identifiers, file paths and time zones are left out. You see the full text before sending; it leaves the device only when you save, copy or share it. The image lists your installed tweaks, so send it in a private message rather than posting it publicly.
 
 ## Install
 

@@ -153,6 +153,29 @@ static void XRKCCPrepareConfig(void) {
 %end
 %end
 
+// 锁屏 / 解锁时广播一下，给需要区分锁屏的模块用（比如「屏幕常亮」锁屏时暂停）。
+// 模块是独立 bundle、不能用 Logos hook，所以由加载器发 NSNotification，名字和模块那边的 XRK_UI_LOCK_NOTIFICATION 一致
+%group XRKCCLockBroadcast
+%hook SBLockScreenManager
+
+- (void)_setUILocked:(BOOL)locked {
+    %orig;
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"com.xyrith.xrkit.ui-lock-changed" object:nil
+                                                      userInfo:@{@"locked": @(locked)}];
+#if XRK_DEBUG
+    // 模块那边是在主队列上异步处理的，过一会儿再看结果
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        id agent = [UIApplication.sharedApplication respondsToSelector:@selector(pluginUserAgent)] ? [(id)UIApplication.sharedApplication performSelector:@selector(pluginUserAgent)] : nil;
+        BOOL held = [agent respondsToSelector:@selector(isIdleTimerDisabledForReason:)] &&
+                    ((BOOL (*)(id, SEL, id))objc_msgSend)(agent, @selector(isIdleTimerDisabledForReason:), @"com.xyrith.xrkit.keepawake");
+        XRKDebugLog(@"[CCModules] UI locked=%d keepAwake held=%d", locked, held);
+    });
+#endif
+}
+
+%end
+%end
+
 #pragma mark - 初始化
 
 BOOL XRKInitCCModules(void) {
@@ -170,5 +193,8 @@ BOOL XRKInitCCModules(void) {
     gSystemFixedModules = [fixed isKindOfClass:[NSArray class]] ? [fixed copy] : @[];
     XRKCCPrepareConfig();
     %init(XRKCCLoader);
+    BOOL lockOK = XRKResponds("SBLockScreenManager", @[@"_setUILocked:", @"isUILocked"]);
+    XRKDebugLog(@"[CCModules] lock broadcast=%d", lockOK);
+    if (lockOK) %init(XRKCCLockBroadcast);
     return YES;
 }

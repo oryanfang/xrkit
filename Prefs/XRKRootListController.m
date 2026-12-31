@@ -1,5 +1,6 @@
 #import "XRKRootListController.h"
 #import "XRKLocalize.h"
+#import "XRKFeedbackController.h"
 
 NSInteger gXRKPrefsLanguage = -1;
 #import <UIKit/UIKit.h>
@@ -284,41 +285,8 @@ static BOOL XRKVersionNewer(NSString *a, NSString *b) {
 }
 
 - (void)xrkOpenIssues {
-    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"https://github.com/%@/issues/new", kXRKRepo]];
-    [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
-}
-
-// 复制问题信息：版本、系统、机型、偏好域里存着的设置（锁定的 App 只写数量，不写是哪些 App）
-- (void)xrkCopyInfo {
-    struct utsname u;
-    uname(&u);
-    NSMutableString *text = [NSMutableString string];
-    [text appendFormat:@"xrkit %@\n", [[self xrk_versionSpecifier] propertyForKey:@"xrkValue"] ?: @"?"];
-    [text appendFormat:@"iOS %@ · %s\n", UIDevice.currentDevice.systemVersion, u.machine];
-    [text appendString:@"Jailbreak: roothide\n"];   // 这段要贴进 GitHub Issue，统一用英文
-
-    CFStringRef domain = CFSTR("com.xyrith.xrkit");
-    CFPreferencesSynchronize(domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost);
-    NSArray *keys = CFBridgingRelease(CFPreferencesCopyKeyList(domain, kCFPreferencesCurrentUser, kCFPreferencesAnyHost));
-    NSDictionary *prefs = keys.count ? CFBridgingRelease(CFPreferencesCopyMultiple((__bridge CFArrayRef)keys, domain,
-                                                                                   kCFPreferencesCurrentUser, kCFPreferencesAnyHost)) : @{};
-    if (!prefs.count) {
-        [text appendString:@"Settings: all default\n"];
-    } else {
-        [text appendString:@"Changed settings:\n"];
-        for (NSString *key in [prefs.allKeys sortedArrayUsingSelector:@selector(compare:)]) {
-            id v = prefs[key];
-            if ([v isKindOfClass:[NSArray class]] || [v isKindOfClass:[NSDictionary class]]) {
-                [text appendFormat:@"  %@ = %lu items\n", key, (unsigned long)[v count]];
-            } else {
-                [text appendFormat:@"  %@ = %@\n", key, v];
-            }
-        }
-    }
-    UIPasteboard.generalPasteboard.string = text;
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:XRKL(@"已复制") message:text preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:XRKL(@"好") style:UIAlertActionStyleCancel handler:nil]];
-    [self presentViewController:alert animated:YES completion:nil];
+    NSString *version = [[self xrk_versionSpecifier] propertyForKey:@"xrkValue"];
+    [self.navigationController pushViewController:[[XRKFeedbackController alloc] initWithVersion:version] animated:YES];
 }
 
 // 「隐藏底部搜索按钮」：不存自己的偏好，直接读写系统设置，跟系统开关保持同步
